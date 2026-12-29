@@ -164,6 +164,9 @@ export function startCommunity({ database = ':memory:', retention = 60, now = Da
         try {
             purge(time);
             const url = new URL(request.url, 'http://localhost');
+            if ((request.method === 'POST' || request.method === 'DELETE') &&
+                (request.headers.origin !== undefined || request.headers['sec-fetch-site'] === 'cross-site'))
+                return json(403, { error: 'browser_write_not_allowed' });
             const ip = request.socket.remoteAddress || '?';
             if (!limiter('ip:' + ip, 120, time)) return json(429, { error: 'rate_limit' });
             if (request.method === 'GET' && url.pathname === '/health')

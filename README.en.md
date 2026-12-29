@@ -17,7 +17,7 @@ Difew is a Windows companion for Hearthstone Battlegrounds with a French interfa
 
 Extract the Windows x64 source-edition package and run **DifewOverlay.exe**. Launch **Mode-demo.cmd** to explore it without Hearthstone. For live use, select your local **Power.log** and use **Cartes → Actualiser** or **Importer cards.json** to load card metadata. Card metadata and artwork are absent from this package. The built-in display uses neutral graphics. Optional external sources require user action or configuration. Source-edition data is stored in `%LOCALAPPDATA%\DifewOverlay.Source`.
 
-Install .NET SDK **10.0.404**, PowerShell 7 and Node.js **26.13.1** on Windows x64. From the repository root, run:
+Install .NET SDK **10.0.405**, PowerShell 7 and Node.js **26.15.1** on Windows x64. From the repository root, run:
 
 ```powershell
 dotnet build .\src\Vigie.csproj -c Release

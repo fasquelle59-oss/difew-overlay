@@ -54,14 +54,20 @@ internal sealed class Storage(string folder)
 
     public T Read<T>(string name, T fallback)
     {
+        if (!IsLocalName(name)) return fallback;
         try { return JsonSerializer.Deserialize<T>(File.ReadAllText(Path.Combine(Folder, name)), Options) ?? fallback; }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException) { return fallback; }
     }
 
-    public bool Exists(string name) => File.Exists(Path.Combine(Folder, name));
+    public bool Exists(string name) => IsLocalName(name) && File.Exists(Path.Combine(Folder, name));
+
+    private static bool IsLocalName(string name) =>
+        !string.IsNullOrWhiteSpace(name) && name != "." && name != ".." &&
+        name.IndexOfAny(Path.GetInvalidFileNameChars()) < 0 && !name.EndsWith(' ') && !name.EndsWith('.');
 
     public void Write<T>(string name, T value)
     {
+        if (!IsLocalName(name)) throw new InvalidDataException("Nom de fichier de stockage invalide.");
         Directory.CreateDirectory(Folder);
         var path = Path.Combine(Folder, name);
         File.WriteAllText(path + ".tmp", JsonSerializer.Serialize(value, Options));
@@ -115,7 +121,8 @@ internal enum TimewarpPool { None = 0, Minor = 1, Major = 2 }
 internal sealed class Catalog(Storage storage, bool bundled = true, CatalogCache? snapshot = null)
 {
     public const string Source = "https://api.hearthstonejson.com/v1/latest/frFR/cards.json";
-    private static readonly HttpClient Http = new() { Timeout = TimeSpan.FromSeconds(30) };
+    private const int MaxCatalogueBytes = 64 * 1024 * 1024;
+    private static readonly HttpClient Http = new() { Timeout = TimeSpan.FromSeconds(30), MaxResponseContentBufferSize = MaxCatalogueBytes };
     private CatalogCache cached = snapshot ?? storage.Read<CatalogCache?>("catalogue.json", null) ??
         (bundled ? new Storage(AppContext.BaseDirectory).Read<CatalogCache?>("catalogue.json", null) : null) ?? new([], null);
 
@@ -144,6 +151,8 @@ internal sealed class Catalog(Storage storage, bool bundled = true, CatalogCache
 
     public async Task Refresh(string? import = null, string? definition = null)
     {
+        if (import is not null && new FileInfo(import).Length > MaxCatalogueBytes)
+            throw new InvalidDataException("Le catalogue dépasse la limite de 64 Mio.");
         using var response = import is null ? await Http.GetAsync(Source) : null;
         using var stream = response is not null ? await response.EnsureSuccessStatusCode().Content.ReadAsStreamAsync()
             : File.OpenRead(import!);

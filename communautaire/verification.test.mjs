@@ -22,6 +22,9 @@ test('identités, consentement par requête authentifiée, validation, doublons,
     try {
         const base = 'http://127.0.0.1:' + server.address().port;
         const create = async () => (await (await fetch(base + '/v1/identity', { method: 'POST' })).json()).token;
+        const browser = await fetch(base + '/v1/identity', { method: 'POST', headers: { origin: 'https://example.test' } });
+        assert.equal(browser.status, 403);
+        assert.equal((await browser.json()).error, 'browser_write_not_allowed');
         const token1 = await create();
         const token2 = await create();
         const game = { id: randomUUID(), patch: '36.1.0', mode: 'solo', playedAt: now, hero: 'BG20_HERO_100', place: 2,

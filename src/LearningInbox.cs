@@ -37,12 +37,17 @@ internal sealed class LearningInbox(Storage root)
             {
                 if (Path.GetExtension(path).Equals(".zip", StringComparison.OrdinalIgnoreCase))
                 {
+                    if (new FileInfo(path).Length > BatchLimit) { rejected++; continue; }
                     using var archive = ZipFile.OpenRead(path);
-                    var records = archive.Entries.Where(entry => entry.Name.StartsWith("partie-", StringComparison.OrdinalIgnoreCase) &&
-                        entry.Name.EndsWith(".json", StringComparison.OrdinalIgnoreCase)).ToArray();
-                    if (records.Length == 0) rejected++;
-                    foreach (var record in records)
+                    bool found = false;
+                    foreach (var record in archive.Entries.Where(entry => entry.Name.StartsWith("partie-", StringComparison.OrdinalIgnoreCase) &&
+                        entry.Name.EndsWith(".json", StringComparison.OrdinalIgnoreCase)))
+                    {
+                        if (entries >= 150) { rejected++; break; }
+                        found = true;
                         if (WithinLimits(record.Length)) ImportFile(record.Open(), (int)record.Length);
+                    }
+                    if (!found) rejected++;
                 }
                 else
                 {
@@ -142,7 +147,7 @@ internal sealed class LearningInbox(Storage root)
             ValidCards(choice.Boutique) && ValidCards(choice.Plateau) && ValidCards(choice.Main)) &&
         game.Decisions.Select(choice => choice.Ordre).Distinct().Count() == game.Decisions.Length &&
         (game.Tours ?? []).All(turn => turn is { Tour: >= 0 and <= 100, Phase: "Recrutement" or "Combat" or "Partie terminée" or "Préparation" } &&
-            ValidCards(turn.Plateau) && ValidCards(turn.Boutique) && ValidCards(turn.Adversaire)) &&
+            ValidCards(turn.Plateau) && ValidCards(turn.Boutique) && ValidCards(turn.Adversaire) && ValidCards(turn.Main)) &&
         (game.Combats ?? []).All(combat => combat is { Tour: >= 0 and <= 200 } &&
             (combat.PrevisionsHud is null || combat.PrevisionsHud.Length <= 8 && combat.PrevisionsHud.All(snapshot => snapshot is
             {

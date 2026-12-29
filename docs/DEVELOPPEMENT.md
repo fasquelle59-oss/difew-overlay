@@ -1,6 +1,6 @@
 # Construction et tests
 
-Utilisez Windows x64, PowerShell 7, Git, le SDK .NET 10.0.404 et Node.js 26.13.1. Le SDK est fixé par `global.json`. Le pilote utilise les modules intégrés de Node.js, dont `node:sqlite`. Il ne requiert pas `npm install`.
+Utilisez Windows x64, PowerShell 7, Git, le SDK .NET 10.0.405 et Node.js 26.15.1. Le SDK est fixé par `global.json`. Le pilote utilise les modules intégrés de Node.js, dont `node:sqlite`. Il ne requiert pas `npm install`.
 
 ```powershell
 git clone https://github.com/fasquelle59-oss/difew-overlay.git

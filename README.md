@@ -24,7 +24,7 @@ Compagnon Windows en français pour Hearthstone Champs de bataille. Difew lit le
 
 ## Compiler et tester
 
-Windows 10/11 x64, SDK .NET **10.0.404** et PowerShell 7. Node.js **26.13.1** est requis pour les tests du pilote. La préparation OCR et la restauration .NET utilisent des sources publiques. Aucun compte de jeu, jeton GitHub ni identifiant tiers n’est requis.
+Windows 10/11 x64, SDK .NET **10.0.405** et PowerShell 7. Node.js **26.15.1** est requis pour les tests du pilote. La préparation OCR et la restauration .NET utilisent des sources publiques. Aucun compte de jeu, jeton GitHub ni identifiant tiers n’est requis.
 
 ```powershell
 dotnet build .\src\Vigie.csproj -c Release

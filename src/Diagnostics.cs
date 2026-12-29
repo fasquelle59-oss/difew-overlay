@@ -1516,6 +1516,23 @@ internal static partial class Diagnostics
         ]
         """);
         var storage = new Storage(data);
+        string subpath = Path.Combine("dossier", "exemple.json");
+        Assert(storage.Read(subpath, "repli") == "repli" && !storage.Exists(subpath),
+            "le stockage traite un chemin imbriqué comme absent");
+        try
+        {
+            storage.Write(subpath, "exemple");
+            throw new InvalidOperationException("Le stockage doit refuser un chemin imbriqué à l’écriture.");
+        }
+        catch (InvalidDataException) { }
+        var testStage = Directory.CreateDirectory(Path.Combine(data, ".mise-a-jour-verification"));
+        string candidate = Path.Combine(testStage.FullName, "Difew Overlay.exe");
+        string target = Path.Combine(data, "Difew Overlay.exe");
+        await File.WriteAllTextAsync(candidate, "Candidat fictif");
+        await File.WriteAllTextAsync(target, "Cible fictive");
+        await File.WriteAllTextAsync(Path.Combine(testStage.FullName, "manifest.json"), new string(' ', 16 * 1024 + 1));
+        Assert(PortableUpdate.Install(candidate, Environment.ProcessId) == 1 &&
+            await File.ReadAllTextAsync(target) == "Cible fictive", "un manifeste trop grand est refusé avant le remplacement");
         var catalog = new Catalog(storage, false);
         await catalog.Refresh(file);
         Assert(catalog.Cards.Count() == 4 && new Catalog(storage, false).Find("BG_A")?.Health == 6, "chargement et cache catalogue");

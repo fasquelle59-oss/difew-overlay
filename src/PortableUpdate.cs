@@ -70,10 +70,16 @@ internal static class PortableUpdate
             Path.GetFileName(candidate) != Executable) return 1;
         string target = Path.Combine(Path.GetDirectoryName(staging)!, Executable);
         string replacement = Path.Combine(staging, "remplacement.bin");
+        bool verified = false;
         try
         {
-            var release = Verify(File.ReadAllBytes(Path.Combine(staging, Manifest)));
+            string manifest = Path.Combine(staging, Manifest);
+            if (IsReparsePoint(staging) || IsReparsePoint(candidate) || IsReparsePoint(target) || IsReparsePoint(manifest) ||
+                new FileInfo(manifest).Length is <= 0 or > 16 * 1024)
+                throw new InvalidDataException("Emplacement ou manifeste de mise à jour inattendu.");
+            var release = Verify(File.ReadAllBytes(manifest));
             CheckBinary(candidate, release);
+            verified = true;
             try
             {
                 using var running = Process.GetProcessById(previousProcess);
@@ -92,11 +98,13 @@ internal static class PortableUpdate
         catch (Exception error) when (Recoverable(error))
         {
             Trace.TraceWarning("Installation de la mise à jour IA : {0}", error.Message);
-            try { if (File.Exists(target)) Launch(target, "--sans-maj-ia"); }
+            try { if (verified && File.Exists(target) && !IsReparsePoint(target)) Launch(target, "--sans-maj-ia"); }
             catch (Exception launchError) when (Recoverable(launchError)) { }
             return 1;
         }
     }
+
+    private static bool IsReparsePoint(string path) => (File.GetAttributes(path) & FileAttributes.ReparsePoint) != 0;
 
     private static void ClosePreviousCollector(string target)
     {
