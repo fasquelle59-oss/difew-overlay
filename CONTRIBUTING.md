@@ -1,5 +1,7 @@
 # Contribuer / Contributing
 
+[Tickets publics](https://github.com/fasquelle59-oss/difew-overlay/issues) · [Suivi de la CI](https://github.com/fasquelle59-oss/difew-overlay/actions) · [Construction locale](docs/DEVELOPPEMENT.md)
+
 1. Ouvrez un ticket pour décrire le problème ou discuter d’un changement important.
 2. Travaillez dans un fork et créez une branche courte. Limitez la pull request à un sujet.
 3. Lancez `pwsh -NoProfile -File ./scripts/Verifier.ps1`. Utilisez des plateaux et journaux fictifs.

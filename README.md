@@ -15,6 +15,8 @@ Compagnon Windows en français pour Hearthstone Champs de bataille. Difew lit le
 
 ## Installer et essayer
 
+[Releases Windows](https://github.com/fasquelle59-oss/difew-overlay/releases) · [Vérifications GitHub Actions](https://github.com/fasquelle59-oss/difew-overlay/actions)
+
 1. Extrayez le paquet Windows x64 de la version source et ouvrez **DifewOverlay.exe**. Il inclut le runtime .NET.
 2. Pour essayer sans le jeu, lancez **Mode-demo.cmd** ou ouvrez le **Simulateur** et saisissez deux plateaux.
 3. En jeu, pointez les réglages vers votre journal local **Power.log**. Dans **Cartes**, utilisez **Actualiser** ou **Importer cards.json** pour obtenir le catalogue. Le paquet source démarre avec un catalogue vide et des illustrations neutres. La veille externe est facultative.
