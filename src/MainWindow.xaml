@@ -1,0 +1,54 @@
+<Window x:Class="Vigie.MainWindow"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="Difew Overlay" Icon="Resources/Difew.ico" Width="1230" Height="820" MinWidth="830" MinHeight="610"
+ WindowStartupLocation="CenterScreen" Background="{StaticResource Background}" Foreground="{StaticResource Ink}"
+ UseLayoutRounding="True" TextOptions.TextFormattingMode="Display" FontFamily="Segoe UI" FontSize="14">
+ <Grid Background="{StaticResource Background}">
+  <Grid.ColumnDefinitions><ColumnDefinition Width="222"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+  <Border Background="#130F1E" BorderBrush="{StaticResource Line}" BorderThickness="0,0,1,0">
+   <DockPanel Margin="17,24,17,18">
+    <StackPanel DockPanel.Dock="Bottom" Margin="4,0,4,0">
+     <Border Background="#22182F" CornerRadius="8" Padding="10">
+      <StackPanel>
+       <TextBlock Text="RACCOURCI HUD" FontSize="10" FontWeight="SemiBold" Foreground="{StaticResource Muted}"/>
+       <TextBlock x:Name="HotkeyHelp" Text="Ctrl + Alt + V" FontSize="13" Margin="0,3,0,0"/>
+      </StackPanel>
+     </Border>
+     <TextBlock Text="Compagnon Hearthstone indépendant" FontSize="10" Foreground="{StaticResource Muted}" Margin="0,13,0,0" TextWrapping="Wrap"/>
+    </StackPanel>
+    <StackPanel>
+     <DockPanel Margin="4,0,0,2">
+      <Border Width="38" Height="38" CornerRadius="10" Background="#30271F" BorderBrush="#755938"
+              BorderThickness="1" Margin="0,0,10,0">
+       <TextBlock Text="◈" FontSize="25" Foreground="{StaticResource Gold}" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+      </Border>
+      <StackPanel VerticalAlignment="Center">
+       <TextBlock Text="Difew Overlay" FontSize="18" FontWeight="SemiBold"/>
+       <TextBlock Text="Champs de bataille" FontSize="11" Foreground="{StaticResource Muted}"/>
+      </StackPanel>
+     </DockPanel>
+     <StackPanel x:Name="Navigation" Margin="0,31,0,0"/>
+    </StackPanel>
+   </DockPanel>
+  </Border>
+  <Grid Grid.Column="1">
+   <Grid.RowDefinitions><RowDefinition Height="63"/><RowDefinition Height="*"/><RowDefinition Height="33"/></Grid.RowDefinitions>
+   <Border BorderBrush="{StaticResource Line}" BorderThickness="0,0,0,1" Background="#130F1E">
+    <DockPanel Margin="27,0">
+     <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+      <TextBlock x:Name="ModeLabel" VerticalAlignment="Center" Margin="0,0,14,0" Foreground="{StaticResource Muted}" FontSize="12"/>
+      <Button x:Name="ModeButton" Content="Voir la démo" Click="ToggleDemo" VerticalAlignment="Center"/>
+     </StackPanel>
+     <TextBlock x:Name="PageLabel" Text="Vue d’ensemble" VerticalAlignment="Center" FontWeight="SemiBold" FontSize="15"/>
+    </DockPanel>
+   </Border>
+   <ScrollViewer Grid.Row="1" x:Name="Scroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+    <StackPanel x:Name="PageBody" Margin="27,23,27,19"/>
+   </ScrollViewer>
+   <Border Grid.Row="2" BorderBrush="{StaticResource Line}" BorderThickness="0,1,0,0" Background="#130F1E">
+    <TextBlock x:Name="Footer" Foreground="{StaticResource Muted}" Margin="27,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" FontSize="12"/>
+   </Border>
+  </Grid>
+ </Grid>
+</Window>

@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>DifewOverlay</AssemblyName>
+    <Product>Difew Overlay</Product>
+    <Version>0.62.31</Version>
+    <ApplicationIcon>Resources\Difew.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(PortableIA)' == 'true'">
+    <DefineConstants>$(DefineConstants);PORTABLE_IA</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Resources\ia-update-public.pem" LogicalName="Vigie.IaUpdatePublic" />
+    <Resource Include="Resources\aura-feu-eclairs.png" />
+    <Resource Include="Resources\logo-hud.png" />
+    <Resource Include="Resources\Difew.ico" />
+    <Content Include="..\.local\ocr\vision\**\*" Link="vision\%(RecursiveDir)%(Filename)%(Extension)"
+             Condition="'$(IncludeVision)' != 'false'" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
+  </ItemGroup>
+
+</Project>
